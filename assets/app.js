@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const VERSION = 'care-v53';
+const VERSION = 'care-v54';
 const KEY = 'caremap.v1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -45,6 +45,7 @@ const I = {
   dirs: ic('<path d="M12.7 3.3l8 8a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-8-8a1 1 0 0 1 0-1.4l8-8a1 1 0 0 1 1.4 0z"/><path d="M9.5 14.5v-2.5a1 1 0 0 1 1-1h4.5M13 9l2 2-2 2"/>'),
   train: ic('<rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10.5h12M9 20.5l1.5-4M15 20.5l-1.5-4M9.5 13.5h.01M14.5 13.5h.01"/>'),
   globe: ic('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 3 2.6 14 0 17M12 3.5c-2.6 3-2.6 14 0 17"/>'),
+  away: ic('<rect x="3.5" y="7.5" width="17" height="12.5" rx="2.5"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/>'),
   close: ic('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>')
 };
 const fillIcons = root => root.querySelectorAll('[data-i]').forEach(e => {
@@ -84,6 +85,7 @@ const CAT = {
     foot: 'These are booked visits, not walk-ins. Walking into an ACPNY urgent care is $50; booking with a doctor is $0.'
   },
   now: { title: 'Walk in today', sub: 'No appointment needed. Cheapest is NYC H+H at $25. Most other urgent care is $50, CityMD and ProHealth are $100.', kinds: ['uc25', 'uc50', 'uc100'],
+    top: '<p class="section-foot">Away from NYC? <a href="#away">Here is what to do there</a>.</p>',
     foot: 'GoHealth network status for NYCE PPO is not confirmed. Call first.' },
   er: {
     title: 'Emergency', sub: '$150 at any ER, waived if you are admitted within 24 hours. An emergency ambulance is $0. A stay at a City hospital is $0.', kinds: ['hosp', 'hosp2'],
@@ -142,7 +144,7 @@ function refreshNear() {
 const dist = r => r.d == null ? '' : (r.k === 'opt' ? '~' : '') + Math.max(.1, r.d).toFixed(1) + ' mi';
 
 /* ---------- navigation ---------- */
-const VIEWS = ['home', 'places', 'costs', 'rx', 'more', 'forms', 'words', 'cards', 'settings'];
+const VIEWS = ['home', 'places', 'costs', 'away', 'rx', 'more', 'forms', 'words', 'cards', 'settings'];
 let view = 'home', cat = null;
 function route() {
   const h = location.hash.slice(1);
@@ -194,6 +196,23 @@ $('themeToggle').addEventListener('click', e => {
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 
+/* ---------- away from NYC ----------
+   Rough outline of the downstate New York counties (NYC, Long Island, Westchester, Rockland, Putnam,
+   Orange, Dutchess, Ulster, Sullivan). Outside it the plan uses UnitedHealthcare Choice Plus and the
+   $0/$25 NYC prices don't apply. New Jersey is outside even though it's close. Only used for a hint. */
+const DOWNSTATE = [[40.49,-74.26],[40.64,-74.21],[40.66,-74.045],[40.75,-74.015],[40.88,-73.93],[41.0,-73.91],[41.36,-74.69],
+  [41.6,-75.05],[41.95,-74.98],[42.2,-74.45],[42.12,-73.93],[42.05,-73.5],[41.2,-73.5],[41.0,-73.65],[41.16,-72.25],[41.08,-71.85],
+  [40.95,-71.85],[40.55,-73.5],[40.53,-74.05],[40.48,-74.16]];
+function inPoly(lat, lng, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [yi, xi] = poly[i], [yj, xj] = poly[j];
+    if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+const isAway = () => !!me && !inPoly(me[0], me[1], DOWNSTATE);
+
 /* ---------- home (the map) ---------- */
 const HOME = {
   sick: { chip: "I'm sick", line: '$0 doctor. Call to book a same-day sick visit.' },
@@ -227,7 +246,10 @@ function placeCard(r) {
 }
 function renderHome() {
   const h = HOME[homeCat], l = listFor(homeCat), top = l.slice(0, 8);
-  $('homeCard').innerHTML = `<p class="hc-line${h.er ? ' er' : ''}" style="--c:var(--${CHIPCOL[homeCat]})">${esc(h.line)}</p>
+  const line = isAway() && !h.er
+    ? `<a class="hc-line hc-away" href="#away">Outside NYC? See costs here${I.chev}</a>`
+    : `<p class="hc-line${h.er ? ' er' : ''}" style="--c:var(--${CHIPCOL[homeCat]})">${esc(h.line)}</p>`;
+  $('homeCard').innerHTML = `${line}
     <div class="pcards" id="pcards">${top.map(placeCard).join('')}
       <a class="pcard pc-all" href="#${homeCat}"><b>See all ${l.length}</b><span>${me ? 'Nearest first' : 'As a list'}</span>${I.chev}</a></div>
     <div class="pc-count" id="pcCount" aria-live="polite"></div>`;
@@ -259,6 +281,7 @@ function menu() {
     <span class="row-main"><span class="row-title">${t}</span><span class="row-sub" style="display:block">${sub}</span></span>${I.chev}</a>`;
   openSheet('Menu', `
     <div class="menu-group list">${row('costs', 'receipt', 'free', 'What you pay', 'Visits, tests, hospital')}
+      ${row('away', 'away', 'low', 'Away from NYC', 'New Jersey, travel, anywhere in the US')}
       ${row('rx', 'pill', 'dent', 'Prescriptions', 'OptumRx copays, free insulin')}
       ${row('cards', 'card', 'low', 'Insurance cards', 'A link saved on this phone')}</div>
     <div class="menu-group list">${row('forms', 'form', 'mid', 'Forms', 'Glasses refund, disability, address')}

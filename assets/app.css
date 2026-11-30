@@ -426,7 +426,7 @@ body.on-home .appbar { display: none; }
 .pc-count .bar i { display: block; height: 100%; border-radius: 2px; background: var(--accent); transition: width .25s var(--ease); }
 @media (max-height: 740px) { .home-ask { display: none; } .home-chips { padding-top: 6px; } }
 @media (max-height: 700px) { .home-bar { height: 50px; } .pcard { padding: 13px; gap: 11px; } .pc-actions a { min-height: 44px; } }
-@media (max-height: 600px) { .home-card .hc-line:not(.er) { display: none; } .pcard h3 { -webkit-line-clamp: 1; } }
+@media (max-height: 600px) { .home-card .hc-line:not(.er):not(.hc-away) { display: none; } .pcard h3 { -webkit-line-clamp: 1; } }
 
 /* ---------- What you pay ---------- */
 .glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 18px 0 6px; }
@@ -446,3 +446,8 @@ body.on-home .appbar { display: none; }
 .ct-row span { font-weight: 600; color: var(--ink); }
 .ct-row span.z { color: var(--free); font-weight: 700; }
 .ct-row span.wide { grid-column: span 2; }
+
+/* Outside the NYC area: the hint line under the chips becomes a link to Away from NYC */
+.home-card .hc-line.hc-away { color: var(--low); font-weight: 700; text-decoration: none; }
+.home-card .hc-line.hc-away::before { background: var(--low); }
+.home-card .hc-line.hc-away .chev { margin-left: auto; color: var(--low); }

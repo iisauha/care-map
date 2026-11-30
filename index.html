@@ -38,8 +38,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="vendor/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=care-v53">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=care-v53">
+<link rel="stylesheet" href="assets/app.css?v=care-v54">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=care-v54">
 </head>
 <body class="app-scroll">
 <div class="scroller" id="scroller">
@@ -128,12 +128,44 @@
     </div>
     <h2 class="section-head">Good to know</h2>
     <div class="list">
+      <a class="row" href="#away"><div class="row-main"><div class="row-title">Away from NYC</div><div class="row-sub">New Jersey, travel: $10 Teladoc, $50 urgent care</div></div><span data-i="chev"></span></a>
       <div class="row"><div class="row-main"><div class="row-title">Most you can pay in a year</div><div class="row-sub">Includes copays and prescriptions</div></div><div class="row-value">$7,150</div></div>
       <div class="row"><div class="row-main"><div class="row-title">Family max</div></div><div class="row-value">$14,300</div></div>
       <div class="row"><div class="row-main"><div class="row-title">More than one copay</div><div class="row-sub">One visit can have a few, like a visit plus an X-ray</div></div></div>
       <div class="row"><div class="row-main"><div class="row-title">Out of network</div><div class="row-sub">$200 deductible, then you pay what the plan doesn't. Avoid it.</div></div></div>
       <a class="row" href="tel:2125014444"><div class="row-main"><div class="row-title">Questions or approval</div><div class="row-sub">NYCE PPO</div></div><div class="row-value">212-501-4444</div></a>
       <a class="row" href="https://www.nyceppo.com/print/UMC0370.pdf" target="_blank" rel="noopener"><div class="row-main"><div class="row-title">Full plan summary (PDF)</div><div class="row-sub">NYCE PPO, July 2026</div></div><span data-i="chev"></span></a>
+    </div>
+  </section>
+
+  <!-- Away from NYC: outside the downstate NY counties the plan uses UnitedHealthcare Choice Plus -->
+  <section id="view-away" data-title="Away from NYC" hidden>
+    <h1 class="large-title">Away from NYC</h1>
+    <p class="sub">New Jersey, on vacation, anywhere in the US. Your plan still works, it just costs more than at home.</p>
+    <div class="glance">
+      <div><b class="free">$10</b><span>Teladoc video visit</span></div>
+      <div><b class="low">$50</b><span>Urgent care in network</span></div>
+      <div><b class="er">$150</b><span>Any ER, waived if admitted</span></div>
+    </div>
+    <h2 class="section-head">If you need care</h2>
+    <div class="list">
+      <div class="row"><div class="row-main"><div class="row-title">1. Try Teladoc first</div><div class="row-sub">A doctor by video or phone for colds, flu, rashes, UTIs. Have your member ID ready.</div></div><div class="row-value">$10</div></div>
+      <div class="row"><div class="row-main"><div class="row-title">2. In-network urgent care</div><div class="row-sub">Before you go in, ask: "Are you in the UnitedHealthcare Choice Plus network?"</div></div><div class="row-value">$50</div></div>
+      <div class="row"><div class="row-main"><div class="row-title">3. Emergency room</div><div class="row-sub">Any ER, in network or not. Free if you're admitted within 24 hours. Life-threatening? Call 911.</div></div><div class="row-value">$150</div></div>
+    </div>
+    <div class="actions"><a class="btn" href="tel:18008352362">Call Teladoc<small>800-835-2362</small></a><a class="btn secondary" href="https://www.nyceppo.com/find-a-provider" target="_blank" rel="noopener">Find care<small>In-network list</small></a></div>
+    <h2 class="section-head">Avoid</h2>
+    <div class="list">
+      <div class="row"><div class="row-main"><div class="row-title">Out of network</div><div class="row-sub">$200 deductible, then you pay whatever the plan doesn't. That can be hundreds of dollars.</div></div></div>
+    </div>
+    <h2 class="section-head">Good to know</h2>
+    <div class="list">
+      <div class="row"><div class="row-main"><div class="row-title">$0 and $25 prices are NYC only</div><div class="row-sub">ACPNY and NYC H+H are only in the downstate New York counties.</div></div></div>
+      <a class="row" href="https://www.nyceppo.com/print/UMC0395.pdf" target="_blank" rel="noopener"><div class="row-main"><div class="row-title">Show this to the clinic</div><div class="row-sub">NYCE PPO letter explaining your card to providers outside NYC</div></div><span data-i="chev"></span></a>
+      <div class="row"><div class="row-main"><div class="row-title">Emergency ambulance</div><div class="row-sub">$0 in network. Out of network, the plan pays its rate and you pay the rest.</div></div></div>
+      <div class="row"><div class="row-main"><div class="row-title">Outside the US</div><div class="row-sub">Covered at out-of-network rates. Teladoc doesn't work abroad.</div></div></div>
+      <a class="row" href="tel:2125014444"><div class="row-main"><div class="row-title">Not sure? Call NYCE PPO</div><div class="row-sub">Weekdays 8 a.m. to 6 p.m. Eastern</div></div><div class="row-value">212-501-4444</div></a>
+      <a class="row" href="tel:2128151234"><div class="row-main"><div class="row-title">Pharmacy rejects your card</div><div class="row-sub">DC 37 prescriptions</div></div><div class="row-value">212-815-1234</div></a>
     </div>
   </section>
 
@@ -229,7 +261,7 @@
 
 <div class="snackbar" id="snackbar" role="status" aria-live="polite"><span id="snackText"></span></div>
 
-<script src="data.js?v=care-v53"></script>
-<script src="assets/app.js?v=care-v53"></script>
+<script src="data.js?v=care-v54"></script>
+<script src="assets/app.js?v=care-v54"></script>
 </body>
 </html>
