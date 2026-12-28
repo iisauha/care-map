@@ -6,6 +6,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const enc = encodeURIComponent;
 
+const isLink = s => typeof s === 'string' && /^https:\/\/\S+$/.test(s);
+
 /* ---------- saved settings (this phone only) ---------- */
 function load() {
   let s = {};
@@ -17,6 +19,8 @@ function load() {
     if (localStorage.getItem('cm-loc') === '1' && s.loc == null) s.loc = true;
     ['cm-cards', 'cm-loc', 'cm-me'].forEach(k => localStorage.removeItem(k));
   } catch (e) {}
+  // Other apps on the same github.io address can write here, so a saved link is checked again
+  if (!isLink(s.cards)) s.cards = '';
   return Object.assign({ theme: 'light', loc: false, cards: '' }, s);
 }
 const S = load();
@@ -102,6 +106,7 @@ const CAT = {
     foot: 'These stores take the DC 37 voucher. The list changes monthly, so call first. Distances and pins are approximate.'
   }
 };
+const isCat = k => Object.keys(CAT).includes(k); // CAT[k] alone also matches built-in names like "constructor"
 const FILTERS = [['all', 'All'], ['top', 'Top rated'], ['reddit', 'Reddit picks']];
 const BOROUGHS = ['All', 'Manhattan', 'Brooklyn', 'Queens', 'Bronx', 'Staten Island'];
 const filt = {}, shown = {};
@@ -148,7 +153,7 @@ const VIEWS = ['home', 'places', 'costs', 'away', 'rx', 'more', 'forms', 'words'
 let view = 'home', cat = null;
 function route() {
   const h = location.hash.slice(1);
-  cat = CAT[h] ? h : null;
+  cat = isCat(h) ? h : null;
   view = cat ? 'places' : VIEWS.includes(h) && h !== 'places' ? h : 'home';
   for (const v of VIEWS) $('view-' + v).hidden = v !== view;
   document.body.classList.toggle('on-home', view === 'home');
@@ -221,7 +226,7 @@ const HOME = {
   teeth: { chip: 'Dentist', line: 'Up to $1,700 a year. Call first and ask if they take DC 37.' },
   eyes: { chip: 'Glasses', line: 'Free voucher every 2 years. Call DC 37 at 212-815-1234.' }
 };
-let homeCat = CAT[S.homeCat] ? S.homeCat : 'sick';
+let homeCat = isCat(S.homeCat) ? S.homeCat : 'sick';
 const CHIPCOL = { sick: 'free', now: 'low', er: 'er', teeth: 'dent', eyes: 'opt' };
 const CHIPICON = { sick: 'sick', now: 'now', er: 'er', teeth: 'tooth', eyes: 'glasses' };
 $('homeChips').innerHTML = Object.entries(HOME).map(([k, v]) =>
@@ -521,7 +526,7 @@ function renderCards() {
   $('cardsPaste').onclick = async () => { try { $('cardsIn').value = (await navigator.clipboard.readText()).trim(); } catch (e) { $('cardsIn').focus(); snack('Long-press the box to paste'); } };
   $('cardsSave').onclick = () => {
     const v = $('cardsIn').value.trim();
-    if (!/^https:\/\/\S+$/.test(v)) { $('cardsErr').hidden = false; return; }
+    if (!isLink(v)) { $('cardsErr').hidden = false; return; }
     S.cards = v; persist(); editingCards = false; renderCards(); snack('Saved on this phone');
   };
 }
