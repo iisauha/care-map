@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Only this app's own code can run, and only map tiles load from elsewhere. tools/bump.py fills in the sha256 values for the inline scripts below. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dEaDZVgK2Qp+SvyVrnBA6KiGumYdUG99waKFKr+gogk=' 'sha256-uM2jnq++Kc0Z7uJjshIrB5GJHgMqW3jiwLGfwxOP+KY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <script>
   // Theme before first paint, and an iOS status bar that matches it:
   // dark draws the app under the status bar (white text); light keeps a white bar (dark text).
@@ -38,8 +40,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="vendor/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/app.css?v=care-v54">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=care-v54">
+<link rel="stylesheet" href="assets/app.css?v=care-v55">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=care-v55">
 </head>
 <body class="app-scroll">
 <div class="scroller" id="scroller">
@@ -234,7 +236,7 @@
     </div>
     <h2 class="section-head">Location</h2>
     <div class="list"><button class="row" id="locRow"><div class="row-main"><div class="row-title" id="locTitle"></div><div class="row-sub" id="locSub"></div></div></button></div>
-    <p class="section-foot">Your location is used live to sort places by distance. It is never saved or sent anywhere.</p>
+    <p class="section-foot">Your location is used on this phone to sort places by distance, and is never saved. The map comes from OpenStreetMap, which can see the area you're viewing.</p>
     <h2 class="section-head">App</h2>
     <div class="list">
       <button class="row" id="installRow" hidden><div class="row-main"><div class="row-title">Install app</div></div></button>
@@ -261,7 +263,7 @@
 
 <div class="snackbar" id="snackbar" role="status" aria-live="polite"><span id="snackText"></span></div>
 
-<script src="data.js?v=care-v54"></script>
-<script src="assets/app.js?v=care-v54"></script>
+<script src="data.js?v=care-v55"></script>
+<script src="assets/app.js?v=care-v55"></script>
 </body>
 </html>

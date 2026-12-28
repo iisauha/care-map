@@ -11,7 +11,8 @@ Not affiliated with DC 37, NYC, or any health plan. Always confirm coverage befo
 - `data.js`: `window.CARE`, `window.OPTICAL`, `window.ZIPS`.
 - `sw.js`: offline cache that always prefers the network and skips GitHub Pages' 10-minute cache.
 - `version.json`: current version; the app checks it on launch and on resume and reloads when it changes.
-- `tools/bump.py`: run `python3 tools/bump.py` before every commit that changes the app. It updates the version in version.json, sw.js, app.js and the `?v=` tags in index.html.
+- `tools/bump.py`: run `python3 tools/bump.py` before every commit that changes the app. It updates the version in version.json, sw.js, app.js and the `?v=` tags in index.html, plus the inline script hashes in the content security policy there. A new outside service must be added to that policy.
+- `tools/security_test.js`: security and offline tests, run with `node tools/security_test.js` (needs Playwright).
 
 ## Rules
 - Public repo: no personal details or API keys. Location is used live and never stored.
